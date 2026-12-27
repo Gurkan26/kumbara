@@ -76,7 +76,7 @@ public class InvariantCheckerTests
 
         Assert.False(result.IsValid);
         Assert.Contains("Double-entry invariant VIOLATION", result.Message);
-        Assert.Contains("Discrepancy: 250,0000", result.Message);
+        Assert.Contains("Discrepancy: 250.0000", result.Message);
     }
 
     [Fact]
@@ -181,7 +181,7 @@ public class InvariantCheckerTests
 
         Assert.False(result.IsValid);
         Assert.Contains("Total funds conservation VIOLATION", result.Message);
-        Assert.Contains("Discrepancy: 500,0000", result.Message);
+        Assert.Contains("Discrepancy: 500.0000", result.Message);
     }
 
     [Fact]
