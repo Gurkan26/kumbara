@@ -37,7 +37,7 @@ public class LedgerInvariantChecker : ILedgerInvariantChecker
 
         if (discrepancy > 0.0000m)
         {
-            var msg = $"Double-entry invariant VIOLATION! Total Debits: {debitSum:F4}, Total Credits: {creditSum:F4}, Discrepancy: {discrepancy:F4}.";
+            var msg = FormattableString.Invariant($"Double-entry invariant VIOLATION! Total Debits: {debitSum:F4}, Total Credits: {creditSum:F4}, Discrepancy: {discrepancy:F4}.");
             _logger.LogError(msg);
             return InvariantCheckResult.Failure(
                 "DoubleEntryZeroSum",
@@ -45,7 +45,7 @@ public class LedgerInvariantChecker : ILedgerInvariantChecker
                 new { DebitSum = debitSum, CreditSum = creditSum, Discrepancy = discrepancy });
         }
 
-        var successMsg = $"Double-entry zero-sum invariant verified: Total Debits ({debitSum:F4}) == Total Credits ({creditSum:F4}). Net difference is strictly zero.";
+        var successMsg = FormattableString.Invariant($"Double-entry zero-sum invariant verified: Total Debits ({debitSum:F4}) == Total Credits ({creditSum:F4}). Net difference is strictly zero.");
         _logger.LogInformation(successMsg);
         return InvariantCheckResult.Success(
             "DoubleEntryZeroSum",
@@ -72,7 +72,7 @@ public class LedgerInvariantChecker : ILedgerInvariantChecker
         if (negativeAccounts.Count > 0)
         {
             var msg = $"Negative balance invariant VIOLATION! Detected {negativeAccounts.Count} account(s) with negative balance: " +
-                      string.Join("; ", negativeAccounts.Select(a => $"[Account: {a.AccountId}, Avail: {a.AvailableBalance:F4}, Blocked: {a.BlockedBalance:F4} {a.Currency}]"));
+                      string.Join("; ", negativeAccounts.Select(a => FormattableString.Invariant($"[Account: {a.AccountId}, Avail: {a.AvailableBalance:F4}, Blocked: {a.BlockedBalance:F4} {a.Currency}]")));
             _logger.LogError(msg);
             return InvariantCheckResult.Failure(
                 "NoNegativeBalances",
@@ -102,7 +102,7 @@ public class LedgerInvariantChecker : ILedgerInvariantChecker
 
         if (discrepancy > 0.0000m)
         {
-            var msg = $"Total funds conservation VIOLATION! Expected total: {expectedTotalFunds:F4}, Actual total: {actualTotal:F4} (Available: {totalAvailable:F4}, Blocked: {totalBlocked:F4}), Discrepancy: {discrepancy:F4}.";
+            var msg = FormattableString.Invariant($"Total funds conservation VIOLATION! Expected total: {expectedTotalFunds:F4}, Actual total: {actualTotal:F4} (Available: {totalAvailable:F4}, Blocked: {totalBlocked:F4}), Discrepancy: {discrepancy:F4}.");
             _logger.LogError(msg);
             return InvariantCheckResult.Failure(
                 "TotalSystemFundsConserved",
@@ -110,7 +110,7 @@ public class LedgerInvariantChecker : ILedgerInvariantChecker
                 new { Expected = expectedTotalFunds, Actual = actualTotal, Discrepancy = discrepancy });
         }
 
-        var successMsg = $"Total funds conservation invariant verified: Expected ({expectedTotalFunds:F4}) == Actual ({actualTotal:F4}). System total funds are strictly conserved.";
+        var successMsg = FormattableString.Invariant($"Total funds conservation invariant verified: Expected ({expectedTotalFunds:F4}) == Actual ({actualTotal:F4}). System total funds are strictly conserved.");
         _logger.LogInformation(successMsg);
         return InvariantCheckResult.Success(
             "TotalSystemFundsConserved",
